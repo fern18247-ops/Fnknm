@@ -1,0 +1,188 @@
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Sales Assistant 🐾</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        button {
+            background-color: #3498db;
+            color: #fff;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        #result {
+            margin-top: 30px;
+            text-align: left;
+            padding: 20px;
+            background-color: #ecf0f1;
+            border-radius: 8px;
+            border-left: 5px solid #3498db;
+        }
+
+        #result p {
+            margin: 0 0 10px;
+            line-height: 1.6;
+        }
+
+        .logo {
+            font-size: 3em;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🐾</div>
+        <h1>ผู้ช่วยขายสินค้าสำหรับสัตว์เลี้ยง</h1>
+        <div class="input-group">
+            <label for="petType">ประเภทสัตว์เลี้ยง:</label>
+            <select id="petType">
+                <option value="dog">สุนัข</option>
+                <option value="cat">แมว</option>
+                <option value="bird">นก</option>
+                <option value="other">อื่นๆ</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label for="petAge">ช่วงอายุสัตว์เลี้ยง:</label>
+            <select id="petAge">
+                <option value="young">ลูกสัตว์ (0-1 ปี)</option>
+                <option value="adult">วัยหนุ่มสาว (1-7 ปี)</option>
+                <option value="senior">สูงวัย (7 ปีขึ้นไป)</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label for="petSize">ขนาดสัตว์เลี้ยง:</label>
+            <select id="petSize">
+                <option value="small">เล็ก</option>
+                <option value="medium">กลาง</option>
+                <option value="large">ใหญ่</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label for="petProblem">ปัญหาที่ต้องการแก้ (ถ้ามี):</label>
+            <textarea id="petProblem" rows="3" placeholder="เช่น ขนร่วง, ไม่ชอบกินอาหารเม็ด, มีกลิ่นตัว..."></textarea>
+        </div>
+        <button onclick="generateSuggestion()">แนะนำสินค้า</button>
+        <div id="result">
+            <p>กรุณากรอกข้อมูลเพื่อรับคำแนะนำสินค้าที่เหมาะสม</p>
+        </div>
+    </div>
+
+    <script>
+        function generateSuggestion() {
+            const petType = document.getElementById('petType').value;
+            const petAge = document.getElementById('petAge').value;
+            const petSize = document.getElementById('petSize').value;
+            const petProblem = document.getElementById('petProblem').value.toLowerCase();
+            const resultDiv = document.getElementById('result');
+            
+            let suggestion = "ขออภัย ไม่พบคำแนะนำสำหรับข้อมูลนี้";
+            
+            // Logic for suggestions
+            if (petType === 'dog') {
+                if (petAge === 'young') {
+                    suggestion = "สำหรับลูกสุนัข แนะนำอาหารเม็ดสำหรับลูกสุนัขโดยเฉพาะ เช่น Royal Canin Mini Puppy หรือ Hill's Science Diet Puppy หากต้องการของเล่น แนะนำของเล่นที่มีความทนทานสูง";
+                } else if (petAge === 'adult') {
+                    suggestion = "สำหรับสุนัขโตเต็มวัย แนะนำอาหารเม็ดคุณภาพสูง เช่น Royal Canin Medium Adult, Hill's Science Diet Adult หรือ Purina Pro Plan";
+                } else if (petAge === 'senior') {
+                    suggestion = "สำหรับสุนัขสูงวัย แนะนำอาหารที่ช่วยบำรุงข้อต่อและมีแคลอรี่ต่ำ เช่น Hill's Science Diet Senior หรือ Royal Canin Senior";
+                }
+            } else if (petType === 'cat') {
+                if (petAge === 'young') {
+                    suggestion = "สำหรับลูกแมว แนะนำอาหารเม็ดสำหรับลูกแมว เช่น Royal Canin Kitten หรือ Hill's Science Diet Kitten และของเล่นที่ช่วยกระตุ้นการเคลื่อนไหว เช่น ลูกบอลหรือไม้ตกแมว";
+                } else if (petAge === 'adult') {
+                    suggestion = "สำหรับแมวโต แนะนำอาหารที่ควบคุมน้ำหนักและบำรุงขน เช่น Purina One, Whiskas หรือ Royal Canin Fit";
+                } else if (petAge === 'senior') {
+                    suggestion = "สำหรับแมวสูงวัย แนะนำอาหารที่ช่วยบำรุงไตและข้อต่อ เช่น Hill's Science Diet Senior หรือ Royal Canin Ageing";
+                }
+            } else {
+                suggestion = "สำหรับสัตว์เลี้ยงชนิดอื่นๆ โปรดให้ข้อมูลเพิ่มเติม";
+            }
+            
+            // Logic based on specific problems
+            if (petProblem.includes('ขนร่วง')) {
+                suggestion += "<br><br><b>คำแนะนำเพิ่มเติมสำหรับปัญหาขนร่วง:</b> แนะนำอาหารเสริมบำรุงขน เช่น น้ำมันปลาแซลมอน หรือวิตามินบำรุงขน";
+            }
+            if (petProblem.includes('กลิ่นตัว')) {
+                suggestion += "<br><br><b>คำแนะนำเพิ่มเติมสำหรับปัญหากลิ่นตัว:</b> แนะนำแชมพูสูตรลดกลิ่นสำหรับสัตว์เลี้ยงและสเปรย์ดับกลิ่น";
+            }
+            if (petProblem.includes('ไม่ชอบกินอาหารเม็ด')) {
+                suggestion += "<br><br><b>คำแนะนำเพิ่มเติมสำหรับปัญหาไม่ชอบกินอาหาร:</b> ลองผสมอาหารเปียกกับอาหารเม็ด หรือเปลี่ยนยี่ห้ออาหารให้มีรสชาติที่ถูกใจมากขึ้น";
+            }
+
+            resultDiv.innerHTML = "<p><b>คำแนะนำสินค้า:</b></p><p>" + suggestion + "</p>";
+        }
+    </script>
+</body>
+</html>
